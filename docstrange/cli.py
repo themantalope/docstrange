@@ -338,6 +338,12 @@ docstrange document.pdf --model nanonets --output csv
         action="store_true",
         help="Clear cached authentication credentials"
     )
+
+    parser.add_argument(
+    "--port", 
+      type=int,
+      default=8000,
+      help="Port for web interface (default: 8000)")
     
     args = parser.parse_args()
     
@@ -367,10 +373,11 @@ docstrange document.pdf --model nanonets --output csv
     if args.input and args.input[0] == "web":
         try:
             from .web_app import run_web_app
+            port_num = args.port
             print("Starting DocStrange web interface...")
             print("Open your browser and go to: http://localhost:8000")
             print("Press Ctrl+C to stop the server")
-            run_web_app(host='0.0.0.0', port=8000, debug=False)
+            run_web_app(host='0.0.0.0', port=port_num, debug=False)
             return 0
         except ImportError:
             print("❌ Web interface not available. Install Flask: pip install Flask", file=sys.stderr)
